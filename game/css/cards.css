@@ -1,0 +1,80 @@
+/* LANTERN DUEL — card faces, suit colours & shapes, hand fan */
+.card { position: relative; width: 134px; height: 194px; flex: none; border-radius: 14px;
+  padding: 10px 10px 8px; cursor: pointer; user-select: none; color: #2a1a08;
+  border: 3px solid rgba(30,18,6,.85); box-shadow: 0 12px 24px rgba(0,0,0,.6);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease; }
+.card .cost { position: absolute; left: -10px; top: -12px; width: 44px; height: 44px; z-index: 3;
+  display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; color: #fff;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; border: 3px solid rgba(0,0,0,.55);
+  background: radial-gradient(ellipse at 50% 75%, #bdefff, #2f9be8 55%, #14509e);
+  box-shadow: 0 4px 10px rgba(0,0,0,.55), 0 0 12px rgba(90,200,255,.65); }
+.card .suit-shape { height: 74px; display: flex; align-items: center; justify-content: center; margin-top: 8px; }
+.card .suit-shape svg { width: 66px; height: 66px; filter: drop-shadow(0 4px 5px rgba(0,0,0,.4)); }
+.card .card-name { font-size: 16.5px; font-weight: bold; text-align: center; line-height: 1.12; min-height: 38px;
+  display: flex; align-items: center; justify-content: center; }
+.card .card-text { font-size: 13.5px; line-height: 1.28; text-align: center; color: #4a3312; min-height: 36px; }
+.card .card-text b { font-size: 16px; color: #8a2d00; }
+.card .suit-tag { text-align: center; margin-top: 2px;
+  font-size: 11px; font-weight: bold; letter-spacing: 3px; }
+.card .combo-badge { position: absolute; right: -8px; top: 34px; z-index: 3; padding: 3px 9px;
+  transform: rotate(7deg); border-radius: 999px; font-size: 11.5px; font-weight: bold; letter-spacing: .5px;
+  color: #fff; background: linear-gradient(180deg, #ff9a3d, #d95d00); border: 2px solid #ffd166;
+  box-shadow: 0 4px 10px rgba(0,0,0,.5); }
+
+/* suit faces: colour AND shape differ, readable at thumbnail size */
+.suit-flame { background: linear-gradient(180deg, #ffe3ae, #ffb35c 58%, #ff8c42); }
+.suit-flame .suit-tag { color: #9c3d00; }
+.suit-oil { background: linear-gradient(180deg, #d6f2ff, #8fd0f5 58%, #4a9fd8); }
+.suit-oil .suit-tag { color: #0d4a7a; }
+.suit-wick { background: linear-gradient(180deg, #e2f7cf, #a8dd8a 58%, #62b04e); }
+.suit-wick .suit-tag { color: #2c5c1c; }
+.suit-glass { background: linear-gradient(180deg, #f0e2ff, #c4a3f5 58%, #8a5fd6); }
+.suit-glass .suit-tag { color: #45247a; }
+
+/* player hand fan */
+#player-hand .card { margin: 0 3px; transform-origin: 50% 115%; }
+#player-hand .card:nth-child(1) { transform: rotate(-6deg) translateY(12px); }
+#player-hand .card:nth-child(2) { transform: rotate(-3deg) translateY(3px); }
+#player-hand .card:nth-child(4) { transform: rotate(3deg) translateY(3px); }
+#player-hand .card:nth-child(5) { transform: rotate(6deg) translateY(12px); }
+#player-hand .card:nth-child(6) { transform: rotate(9deg) translateY(22px); }
+#player-hand .card:nth-child(7) { transform: rotate(12deg) translateY(34px); }
+#player-hand .card:hover { transform: translateY(-26px) scale(1.05) rotate(0deg); z-index: 9;
+  box-shadow: 0 24px 38px rgba(0,0,0,.7), 0 0 24px rgba(255,205,130,.65); }
+#player-hand .card.selected { transform: translateY(-36px) scale(1.06) rotate(0deg); z-index: 10;
+  box-shadow: 0 26px 40px rgba(0,0,0,.75), 0 0 0 4px #ffd166, 0 0 34px rgba(255,190,80,.95); }
+#player-hand .card.unaffordable { filter: grayscale(.55) brightness(.72); }
+#player-hand .card.combo-partner { box-shadow: 0 12px 24px rgba(0,0,0,.6), 0 0 0 3px rgba(255,154,61,.9), 0 0 22px rgba(255,154,61,.8); }
+@keyframes deal-in { 0% { opacity: 0; transform: translateY(-120px) rotateY(88deg) scale(.7); }
+  100% { opacity: 1; } }
+.card.fresh { animation: deal-in .45s ease-out; }
+
+/* enemy hand backs */
+.card-back { width: 92px; height: 130px; flex: none; margin: 0 -6px; border-radius: 11px;
+  border: 3px solid rgba(20,12,4,.9); box-shadow: 0 10px 20px rgba(0,0,0,.6);
+  background:
+    radial-gradient(ellipse 34px 48px at 50% 52%, rgba(255,205,130,.95), rgba(255,140,50,.55) 55%, rgba(255,140,50,0) 78%),
+    repeating-linear-gradient(45deg, rgba(255,205,130,.14) 0 6px, rgba(0,0,0,0) 6px 12px),
+    linear-gradient(180deg, #33255e, #1d1440);
+  display: flex; align-items: center; justify-content: center; font-size: 30px; color: #ffe9b8;
+  text-shadow: 0 0 14px rgba(255,180,70,.9); }
+#enemy-hand .card-back:nth-child(1) { transform: rotate(6deg) translateY(8px); }
+#enemy-hand .card-back:nth-child(2) { transform: rotate(3deg) translateY(2px); }
+#enemy-hand .card-back:nth-child(4) { transform: rotate(-3deg) translateY(2px); }
+#enemy-hand .card-back:nth-child(5) { transform: rotate(-6deg) translateY(8px); }
+
+/* played cards in the centre */
+#played-slot .card { width: 118px; height: 172px; cursor: default; animation: snap-in .38s cubic-bezier(.2,1.6,.4,1); }
+#played-slot .card .suit-shape { height: 50px; margin-top: 4px; }
+#played-slot .card .suit-shape svg { width: 46px; height: 46px; }
+#played-slot .card .card-name { min-height: 30px; font-size: 15px; }
+#played-slot .card .card-text { min-height: 30px; font-size: 12.5px; }
+@keyframes snap-in { 0% { opacity: 0; transform: translateY(90px) scale(.6) rotate(-8deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); } }
+
+/* title suit showcase */
+.suit-chip { width: 150px; padding: 14px 8px 11px; border-radius: 14px; border: 3px solid rgba(30,18,6,.85);
+  box-shadow: 0 12px 24px rgba(0,0,0,.55); color: #2a1a08; }
+.suit-chip svg { width: 52px; height: 52px; }
+.suit-chip .chip-name { font-size: 17px; font-weight: bold; letter-spacing: 2px; margin-top: 4px; }
+.suit-chip .chip-role { font-size: 13px; font-style: italic; color: #4a3312; }

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LANTERN DUEL — The Wickkeeper's Hand</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='55' r='34' fill='%23ffb347'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/table.css">
+<link rel="stylesheet" href="css/cards.css">
+</head>
+<body>
+<div id="fit">
+  <div id="stage">
+    <div id="backdrop"></div>
+
+    <!-- Enemy side -->
+    <div id="enemy-zone">
+      <div id="enemy-hand" class="hand-row"></div>
+      <div id="enemy-keeper" class="keeper">
+        <div class="lantern" id="enemy-lantern"><div class="flame"></div><div class="cage"></div></div>
+        <div class="keeper-name">MARA, THE DUSK KEEPER</div>
+        <div class="hp-row"><span class="hp-heart">&#9829;</span><span id="enemy-hp" class="hp-num">90</span><span class="hp-max">/ 90 LIGHT</span></div>
+        <div class="hp-bar"><div id="enemy-hp-fill" class="hp-fill enemy-fill"></div></div>
+        <div id="enemy-shield" class="shield-badge hidden">&#11041; SHIELD 0</div>
+      </div>
+      <div id="intent" class="hidden">
+        <div id="intent-icon">&#9876;</div>
+        <div id="intent-text">INTENT: ATTACK 6</div>
+        <div id="intent-sub">next turn — counter it!</div>
+      </div>
+    </div>
+
+    <!-- Centre table -->
+    <div id="centre">
+      <div id="turn-badge">TURN 1</div>
+      <div id="message">Your move, Wickkeeper.</div>
+      <div id="played-slot"></div>
+      <div id="combo-banner" class="hidden">WILDFIRE!</div>
+    </div>
+
+    <!-- Side panel: log + piles -->
+    <div id="side">
+      <div id="logo-mini">LANTERN<br>DUEL</div>
+      <div id="piles">
+        <div class="pile"><span id="deck-count">19</span><label>DECK</label></div>
+        <div class="pile"><span id="discard-count">0</span><label>SPENT</label></div>
+        <div class="pile"><span id="combo-count">0</span><label>COMBOS</label></div>
+      </div>
+      <div id="log-title">DUEL LOG</div>
+      <div id="log"></div>
+      <button id="sound-btn" class="small-btn" type="button">SOUND: ON</button>
+      <button id="help-btn" class="small-btn" type="button">HOW TO PLAY</button>
+    </div>
+
+    <!-- Player side -->
+    <div id="player-zone">
+      <div id="player-keeper" class="keeper">
+        <div class="lantern" id="player-lantern"><div class="flame"></div><div class="cage"></div></div>
+        <div class="keeper-name">YOU, THE WICKKEEPER</div>
+        <div class="hp-row"><span class="hp-heart">&#9829;</span><span id="player-hp" class="hp-num">20</span><span class="hp-max">/ 20 LIGHT</span></div>
+        <div class="hp-bar"><div id="player-hp-fill" class="hp-fill player-fill"></div></div>
+        <div id="player-shield" class="shield-badge hidden">&#11041; SHIELD 0</div>
+        <div id="energy-row"><span id="energy-orbs"></span><span id="energy-text">3 OIL</span></div>
+      </div>
+      <div id="player-hand" class="hand-row"></div>
+      <div id="actions">
+        <button id="play-btn" class="act-btn" type="button">PLAY CARD</button>
+        <button id="combo-btn" class="act-btn combo-act" type="button">COMBO!</button>
+        <button id="burn-btn" class="act-btn" type="button">BURN +1 OIL</button>
+        <button id="end-btn" class="act-btn end-act" type="button">END TURN &#9654;</button>
+      </div>
+      <div id="hint-line">Click a card to select &middot; select two suits for a COMBO &middot; keys 1-5, Enter, B, Space</div>
+    </div>
+
+    <div id="floaters"></div>
+    <div id="particles"></div>
+
+    <!-- Title -->
+    <div id="title-screen" class="overlay">
+      <div class="overlay-card title-card">
+        <div class="title-lanterns"><span class="mini-lantern"></span><span class="mini-lantern big"></span><span class="mini-lantern"></span></div>
+        <h1>LANTERN DUEL</h1>
+        <div class="subtitle">— THE WICKKEEPER'S HAND —</div>
+        <p class="blurb">Two lighthouse keepers. One table. Snuff out Mara's light
+        before she snuffs yours. Read her <b>intent</b>, pair your suits into
+        <b>combos</b>, and burn a card for oil when the hand runs dry.</p>
+        <div id="title-suits"></div>
+        <button id="start-btn" class="big-btn" type="button">&#9654; START THE DUEL</button>
+        <div class="title-foot">Flame+Oil = WILDFIRE &middot; Glass+Wick = LAMPGLASS &middot; Flame+Glass = PRISM BURN &middot; Oil+Wick = SLOW BURN</div>
+      </div>
+    </div>
+
+    <!-- Win / Lose -->
+    <div id="end-screen" class="overlay hidden">
+      <div class="overlay-card end-card">
+        <div id="end-lantern" class="lantern huge"><div class="flame"></div><div class="cage"></div></div>
+        <h1 id="end-title">YOUR LIGHT PREVAILS!</h1>
+        <p id="end-text" class="blurb"></p>
+        <div id="end-stats"></div>
+        <button id="again-btn" class="big-btn" type="button">&#8635; DUEL AGAIN</button>
+      </div>
+    </div>
+
+    <!-- Help -->
+    <div id="help-screen" class="overlay hidden">
+      <div class="overlay-card help-card">
+        <h2>HOW TO PLAY</h2>
+        <ul>
+          <li><b>Goal:</b> reduce Mara's LIGHT to 0 before yours goes out.</li>
+          <li><b>Oil</b> is energy: 3 per turn. Cards cost oil (top-left orb).</li>
+          <li><b>Intent:</b> Mara telegraphs her next move above her lantern — shield up before a big attack, race her when she heals.</li>
+          <li><b>Combos:</b> select two cards of paired suits to play both at a discount with a bonus effect.</li>
+          <li><b>Burn:</b> discard a selected card for +1 oil — sacrifice tomorrow's combo for today's play.</li>
+          <li><b>Shield</b> absorbs damage and fades at the start of your turn. <b>Kindle</b> makes your next Flame hit harder.</li>
+        </ul>
+        <button id="help-close" class="big-btn" type="button">BACK TO THE TABLE</button>
+      </div>
+    </div>
+
+    <div id="test-results" class="hidden"></div>
+  </div>
+</div>
+<script src="js/deck.js"></script>
+<script src="js/state.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
